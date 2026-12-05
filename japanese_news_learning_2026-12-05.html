@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026년 12월 5일 일본어 뉴스 학습 노트</title>
+<style>
+:root{--ink:#202735;--muted:#657184;--line:#e4e9f0;--paper:#fff;--bg:#f4f6fa;--accent:#315f9c;--soft:#edf3fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;line-height:1.7}
+main{max-width:900px;margin:0 auto;padding:24px 16px 56px}.hero{background:linear-gradient(135deg,#203c61,#4777a8);color:#fff;padding:28px;border-radius:20px;margin-bottom:18px}
+h1{font-size:26px;line-height:1.3;margin:0 0 8px}.sub{opacity:.88}.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;margin:16px 0}
+h2{font-size:21px;margin:0 0 12px}h3{font-size:17px;margin:18px 0 8px}.tag{display:inline-block;background:var(--soft);color:var(--accent);padding:3px 9px;border-radius:99px;font-size:12px;font-weight:700}
+button{border:0;border-radius:10px;background:var(--accent);color:#fff;padding:10px 14px;font-size:14px;cursor:pointer;margin:4px 4px 4px 0}
+button.secondary{background:#e9eef5;color:#25364b}button:disabled{opacity:.5;cursor:not-allowed}
+.sentence{padding:13px 0;border-bottom:1px solid var(--line)}.sentence:last-child{border:0}.jp{font-size:17px;font-weight:650}.ko{color:var(--muted);margin-top:4px}.controls{margin:8px 0}.wordgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.word{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff}.word strong{display:block;font-size:17px}.word small{color:var(--muted)}
+.grammar{background:#f7f9fc;border-left:4px solid var(--accent);padding:12px 14px;margin:10px 0;border-radius:8px}
+.question{padding:14px 0;border-bottom:1px solid var(--line)}label{display:block;margin:7px 0}#result{font-weight:700;margin-top:12px}.foot{color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+<div class="tag">日本語 N4〜N3 · 2026.12.05</div>
+<h1>오늘의 일본어 뉴스 학습 노트</h1>
+<div class="sub">뉴스 3편 · 문장별 듣기 · 느린 듣기 · 단어 · 문법 · 퀴즈</div>
+<p>먼저 일본어 문장을 듣고, 한국어 뜻을 확인한 다음 따라 읽어 보세요.</p>
+</header>
+
+<section class="panel">
+<h2>학습 방법</h2>
+<ol><li>문장별 <b>듣기</b> 버튼을 눌러 일본어 발음을 들어 보세요.</li><li>느린 속도로 다시 듣고 소리 내어 따라 읽으세요.</li><li>한국어 번역으로 의미를 확인하고 단어 카드를 복습하세요.</li><li>마지막 퀴즈로 오늘 학습을 마무리하세요.</li></ol>
+<div class="controls">
+<button onclick="setRate(1)">보통 속도</button><button class="secondary" onclick="setRate(.8)">느린 속도 0.8배</button><button class="secondary" onclick="stopSpeak()">듣기 정지</button>
+<span id="rateLabel" class="foot">현재 속도: 보통</span>
+</div>
+</section>
+
+<section class="panel">
+<span class="tag">ニュース 1 · 経済・株式</span>
+<h2>일본 닛케이 지수, 6만 선 아래로 하락</h2>
+<div id="article1"></div>
+<h3>핵심 단어</h3><div class="wordgrid" id="words1"></div>
+<h3>문법</h3>
+<div class="grammar"><b>～ためです</b> : ~때문입니다.<br>心配が強くなったためです。<br>걱정이 커졌기 때문입니다.</div>
+<div class="grammar"><b>～を下回る</b> : ~을 밑돌다.<br>6万円を下回りました。<br>6만 엔을 밑돌았습니다.</div>
+</section>
+
+<section class="panel">
+<span class="tag">ニュース 2 · 社会・消費</span>
+<h2>물가 상승으로 일본 연말 회식이 줄어든다</h2>
+<div id="article2"></div>
+<h3>핵심 단어</h3><div class="wordgrid" id="words2"></div>
+<h3>문법</h3>
+<div class="grammar"><b>～によると</b> : ~에 따르면.<br>調査によると、約57％でした。<br>조사에 따르면 약 57%였습니다.</div>
+<div class="grammar"><b>～ため</b> : ~하기 때문에.<br>物価が上がったため、消費が減っています。<br>물가가 올랐기 때문에 소비가 줄고 있습니다.</div>
+</section>
+
+<section class="panel">
+<span class="tag">ニュース 3 · 政策・産業</span>
+<h2>일본 정부, 적자 콘텐츠 펀드 해산 추진</h2>
+<div id="article3"></div>
+<h3>핵심 단어</h3><div class="wordgrid" id="words3"></div>
+<h3>문법</h3>
+<div class="grammar"><b>～方向で検討する</b> : ~하는 방향으로 검토하다.<br>解散する方向で検討しています。<br>해산하는 방향으로 검토하고 있습니다.</div>
+<div class="grammar"><b>～べきだ</b> : ~해야 한다.<br>新しい投資を止めるべきだ。<br>새로운 투자를 중단해야 한다.</div>
+</section>
+
+<section class="panel">
+<span class="tag">復習 · QUIZ</span><h2>오늘의 확인 퀴즈</h2>
+<div id="quiz"></div><button onclick="checkQuiz()">정답 확인</button><button class="secondary" onclick="resetQuiz()">다시 풀기</button>
+<div id="result"></div>
+</section>
+<section class="panel">
+<h2>오늘의 학습 체크</h2>
+<label><input type="checkbox" class="progress"> 일본어 문장을 모두 들어 보았다.</label>
+<label><input type="checkbox" class="progress"> 어려운 문장을 느린 속도로 따라 읽었다.</label>
+<label><input type="checkbox" class="progress"> 핵심 단어와 문법을 복습했다.</label>
+<label><input type="checkbox" class="progress"> 확인 퀴즈를 풀었다.</label>
+<p class="foot" id="progressText">학습 체크 0/4</p>
+</section>
+<p class="foot">※ 일본어 본문은 확인된 보도 내용을 N4~N3 수준으로 재구성한 학습용 문장입니다. 기사의 문장을 그대로 인용한 것은 아닙니다. 음성은 사용 중인 브라우저의 일본어 음성 지원 여부에 따라 달라질 수 있습니다.</p>
+</main>
+<script>
+const articles=[
+[
+["12月4日、日本の株式市場で、日経平均株価が大きく下がりました。","12월 4일 일본 주식시장에서 닛케이 평균주가가 크게 하락했습니다."],
+["終値は5万9944円73銭で、前の日より1665円17銭安くなりました。","종가는 5만 9,944엔 73전으로 전날보다 1,665엔 17전 떨어졌습니다."],
+["下落率は2.7％でした。","하락률은 2.7%였습니다."],
+["人工知能（AI）に関係する会社の株が多く売られました。","인공지능(AI) 관련 기업의 주식이 많이 팔렸습니다."],
+["AI事業がこれから十分な利益を出せるのか、投資家の心配が強くなったためです。","AI 사업이 앞으로 충분한 이익을 낼 수 있을지 투자자들의 걱정이 커졌기 때문입니다."],
+["半導体やIT企業の株も下がり、日経平均は6万円を下回りました。","반도체와 IT 기업의 주가도 하락하면서 닛케이 지수는 6만 엔을 밑돌았습니다."]
+],
+[
+["日本では、物価が上がり、年末の忘年会を開く会社が少なくなっています。","일본에서는 물가가 오르면서 연말 송년회를 여는 회사가 줄어들고 있습니다."],
+["調査によると、今年、忘年会を予定している会社は約57％でした。","조사에 따르면 올해 송년회를 계획하고 있는 회사는 약 57%였습니다."],
+["去年より少し減っています。","지난해보다 조금 감소했습니다."],
+["居酒屋も厳しい状況です。","이자카야도 어려운 상황입니다."],
+["食べ物や家賃の値段が上がり、お客さんも使うお金を減らしています。","식재료와 임대료가 오르고 손님들도 지출을 줄이고 있습니다."],
+["そのため、居酒屋の倒産が増えています。","그 때문에 이자카야의 도산이 늘어나고 있습니다."],
+["忘年会の回数を減らしたり、短い時間で帰ったりする人も多くなっています。","송년회 횟수를 줄이거나 짧은 시간만 보내고 귀가하는 사람도 많아지고 있습니다."]
+],
+[
+["日本政府は、赤字が続いている「クールジャパン機構」を早く解散する方向で検討しています。","일본 정부는 적자가 계속되고 있는 ‘쿨재팬기구’를 조기에 해산하는 방향으로 검토하고 있습니다."],
+["この機構は、日本のアニメや食文化、観光などを海外に広めるために作られました。","이 기구는 일본의 애니메이션과 음식문화, 관광 등을 해외에 알리기 위해 만들어졌습니다."],
+["しかし、投資した事業の中には、十分な利益を出せなかったものもあります。","그러나 투자한 사업 중에는 충분한 이익을 내지 못한 것도 있습니다."],
+["専門家の会議では、新しい投資を止め、今持っている事業や資産を売ることも考えるべきだという意見が出ました。","전문가 회의에서는 신규 투자를 중단하고 현재 보유한 사업이나 자산을 매각하는 방안도 검토해야 한다는 의견이 나왔습니다."],
+["政府は今後、機構の整理を進める方針です。","정부는 앞으로 기구 정리를 추진할 방침입니다."]
+]
+];
+const words=[
+[["株式市場","かぶしきしじょう","주식시장"],["終値","おわりね","종가"],["下がる","さがる","내려가다"],["下落率","げらくりつ","하락률"],["投資家","とうしか","투자자"],["心配","しんぱい","걱정"],["利益","りえき","이익"],["半導体","はんどうたい","반도체"]],
+[["物価","ぶっか","물가"],["年末","ねんまつ","연말"],["忘年会","ぼうねんかい","송년회"],["調査","ちょうさ","조사"],["居酒屋","いざかや","일본식 선술집"],["倒産","とうさん","도산"],["家賃","やちん","임대료"],["減らす","へらす","줄이다"]],
+[["赤字","あかじ","적자"],["解散","かいさん","해산"],["機構","きこう","기구"],["広める","ひろめる","널리 알리다"],["投資","とうし","투자"],["利益","りえき","이익"],["専門家","せんもんか","전문가"],["資産","しさん","자산"]]
+];
+let rate=1;
+function setRate(v){rate=v;document.getElementById('rateLabel').textContent='현재 속도: '+(v===1?'보통':'0.8배 느리게')}
+function speak(t){if(!('speechSynthesis'in window)){alert('이 브라우저에서는 음성 읽기를 지원하지 않습니다.');return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';u.rate=rate;speechSynthesis.speak(u)}
+function stopSpeak(){if('speechSynthesis'in window)speechSynthesis.cancel()}
+articles.forEach((a,i)=>{document.getElementById('article'+(i+1)).innerHTML=a.map((s,j)=>`<div class="sentence"><div class="jp">${s[0]}</div><div class="ko">${s[1]}</div><div class="controls"><button onclick="speak(articles[${i}][${j}][0])">▶ 문장 듣기</button><button class="secondary" onclick="speak(articles[${i}][${j}][0])">느리게 듣기</button></div></div>`).join('');document.getElementById('words'+(i+1)).innerHTML=words[i].map(w=>`<div class="word"><strong>${w[0]}</strong><small>${w[1]} · ${w[2]}</small><div><button class="secondary" onclick="speak('${w[0]}')">단어 듣기</button></div></div>`).join('')});
+const qs=[
+["日経平均株価が大きく下がりました。",["닛케이 평균주가가 크게 하락했습니다.","닛케이 평균주가가 크게 올랐습니다.","일본 물가가 크게 올랐습니다."],0,"下がる는 내려가다, 하락하다라는 뜻입니다."],
+["忘年会を予定している会社は約57％でした。",["송년회를 취소한 회사는 약 57%였습니다.","송년회를 계획한 회사는 약 57%였습니다.","송년회에 참석한 사람은 약 57%였습니다."],1,"予定する는 예정하다, 계획하다라는 뜻입니다."],
+["新しい投資を止めるべきだ。",["새로운 투자를 계속해야 한다.","새로운 투자를 중단해야 한다.","새로운 투자를 늘려야 한다."],1,"～べきだ는 ~해야 한다라는 의미입니다."]
+];
+document.getElementById('quiz').innerHTML=qs.map((q,i)=>`<div class="question"><b>${i+1}. ${q[0]}</b>${q[1].map((v,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${v}</label>`).join('')}<div class="foot" id="ex${i}"></div></div>`).join('');
+function checkQuiz(){let score=0,done=0;qs.forEach((q,i)=>{let x=document.querySelector(`input[name=q${i}]:checked`);if(x){done++;if(+x.value===q[2])score++;document.getElementById('ex'+i).textContent=(+x.value===q[2]?'정답입니다. ':'다시 확인해 보세요. ')+q[3]}});document.getElementById('result').textContent=done<3?`세 문제 모두 선택해 주세요. (${done}/3)`:`결과: ${score}/3점`;}
+function resetQuiz(){document.querySelectorAll('#quiz input').forEach(x=>x.checked=false);qs.forEach((q,i)=>document.getElementById('ex'+i).textContent='');document.getElementById('result').textContent=''}
+document.querySelectorAll('.progress').forEach(x=>x.addEventListener('change',()=>{let n=[...document.querySelectorAll('.progress')].filter(y=>y.checked).length;document.getElementById('progressText').textContent=`학습 체크 ${n}/4`}));
+</script>
+</body></html>
